@@ -33,7 +33,7 @@ export function App() {
         const data = await api.getMyTickets();
         setTickets(data);
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error('Failed to load tickets:', err);
     } finally {
       setLoading(false);
@@ -54,8 +54,8 @@ export function App() {
       localStorage.setItem('opsdesk_token', res.token);
       localStorage.setItem('opsdesk_user', JSON.stringify(res.user));
       setUser(res.user);
-    } catch (err: any) {
-      setAuthError(err.message || 'Authentication failed');
+    } catch (err: unknown) {
+      setAuthError(err instanceof Error ? err.message : 'Authentication failed');
     } finally {
       setAuthLoading(false);
     }

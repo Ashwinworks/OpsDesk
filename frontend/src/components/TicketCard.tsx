@@ -103,7 +103,7 @@ export const TicketCard: React.FC<TicketCardProps> = ({
           <div className="admin-action-row">
             <select
               value={ticket.status}
-              onChange={(e) => onUpdateStatus?.(ticket.id, e.target.value as any)}
+              onChange={(e) => onUpdateStatus?.(ticket.id, e.target.value as 'Open' | 'In Progress' | 'Resolved')}
               className="form-select"
               style={{ padding: '6px 10px', fontSize: '12px' }}
             >
@@ -114,7 +114,7 @@ export const TicketCard: React.FC<TicketCardProps> = ({
 
             <select
               value={ticket.priority}
-              onChange={(e) => onUpdatePriority?.(ticket.id, e.target.value as any)}
+              onChange={(e) => onUpdatePriority?.(ticket.id, e.target.value as 'Low' | 'Medium' | 'High')}
               className="form-select"
               style={{ padding: '6px 10px', fontSize: '12px' }}
             >

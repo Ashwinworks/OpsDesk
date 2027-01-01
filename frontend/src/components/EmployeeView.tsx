@@ -146,7 +146,7 @@ export const EmployeeView: React.FC<EmployeeViewProps> = ({
                   <label className="form-label">Category</label>
                   <select
                     value={category}
-                    onChange={(e) => setCategory(e.target.value as any)}
+                    onChange={(e) => setCategory(e.target.value as 'Hardware' | 'Software' | 'Network')}
                     className="form-select"
                   >
                     <option value="Hardware">Hardware</option>
@@ -159,7 +159,7 @@ export const EmployeeView: React.FC<EmployeeViewProps> = ({
                   <label className="form-label">Priority</label>
                   <select
                     value={priority}
-                    onChange={(e) => setPriority(e.target.value as any)}
+                    onChange={(e) => setPriority(e.target.value as 'Low' | 'Medium' | 'High')}
                     className="form-select"
                   >
                     <option value="Low">Low (Minor inconvenience)</option>

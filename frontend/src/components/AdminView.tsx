@@ -64,8 +64,8 @@ export const AdminView: React.FC<AdminViewProps> = ({
         setShowUserModal(false);
         setUserSuccess(null);
       }, 1500);
-    } catch (err: any) {
-      setUserError(err.message || 'Failed to create user');
+    } catch (err: unknown) {
+      setUserError(err instanceof Error ? err.message : 'Failed to create user');
     } finally {
       setCreatingUser(false);
     }
